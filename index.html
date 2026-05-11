@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .img{
+           width: 200px;
+           height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <button id="btn">Random Dogs</button>
+    <img id="img" src="" alt="">
+    <script>
+     const url ="https://dog.ceo/api/breeds/image/random";
+     const btn = document.getElementById("btn");
+     const img = document.getElementById("img");
+     async function addDog() {
+        const response = await fetch(url);
+        const data = await response.json();
+        console.log(data);
+        img.src = data.message;
+     }
+     btn.addEventListener("click", addDog)
+    </script>
+    
+</body>
+</html>
